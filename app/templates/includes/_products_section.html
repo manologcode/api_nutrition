@@ -1,0 +1,54 @@
+<!-- Información de Productos Comerciales -->
+<div class="section">
+    <h2>Productos Comerciales</h2>
+    
+    {% if stats.total_products > 0 %}
+    <div class="info-box">
+        <strong>Total:</strong> {{ stats.total_products }} productos en {{ stats.supermarkets | length }} supermercado(s)
+    </div>
+    
+    {% if stats.supermarkets %}
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>Supermercado</th>
+                <th>Productos</th>
+                <th>Con Embeddings</th>
+                <th>Sin Embeddings</th>
+                <th>Completitud</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for supermarket, count, with_embeddings, without_embeddings in stats.supermarkets %}
+            <tr>
+                <td><strong>{{ supermarket }}</strong></td>
+                <td><span class="badge badge-primary">{{ count }}</span></td>
+                <td><span class="badge badge-success">{{ with_embeddings }}</span></td>
+                <td>
+                    {% if without_embeddings > 0 %}
+                    <span class="badge badge-warning">{{ without_embeddings }}</span>
+                    {% else %}
+                    <span class="badge badge-success">0</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% set percentage = (with_embeddings / count * 100) | int %}
+                    {% if percentage == 100 %}
+                    <span class="badge badge-success">{{ percentage }}%</span>
+                    {% elif percentage >= 50 %}
+                    <span class="badge badge-warning">{{ percentage }}%</span>
+                    {% else %}
+                    <span class="badge badge-danger">{{ percentage }}%</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+    {% else %}
+    <div class="info-box">
+        No hay productos comerciales registrados
+    </div>
+    {% endif %}
+</div>

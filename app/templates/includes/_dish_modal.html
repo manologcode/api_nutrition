@@ -1,0 +1,18 @@
+<!-- Modal para ver detalle del plato -->
+<div id="dishModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Detalle del Plato</h2>
+            <button class="close-btn" onclick="closeDishModal()">&times;</button>
+        </div>
+        
+        <div id="modalBody" class="modal-body">
+            <div class="loading">Cargando...</div>
+        </div>
+        
+        <div class="modal-actions">
+            <button class="btn-delete" onclick="deleteDish()">🗑️ Borrar Plato</button>
+            <button class="btn-close" onclick="closeDishModal()">Cerrar</button>
+        </div>
+    </div>
+</div>

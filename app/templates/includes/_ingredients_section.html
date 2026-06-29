@@ -1,0 +1,33 @@
+<!-- Información de Ingredientes -->
+<div class="section">
+    <h2>Ingredientes</h2>
+    
+    {% if stats.ingredients_by_category %}
+    <div class="info-box">
+        <strong>Total:</strong> {{ stats.total_ingredients }} ingredientes registrados
+    </div>
+    
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>Categoría</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category, count in stats.ingredients_by_category %}
+            <tr>
+                <td>{{ category or '(Sin categoría)' }}</td>
+                <td><span class="badge badge-primary">{{ count }}</span></td>
+                <td><span class="badge badge-success">Activo</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="info-box">
+        No hay ingredientes registrados
+    </div>
+    {% endif %}
+</div>

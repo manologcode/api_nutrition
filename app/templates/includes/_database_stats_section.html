@@ -1,0 +1,39 @@
+<!-- Información de Base de Datos -->
+<div class="section">
+    <h2>Estado de Base de Datos</h2>
+    
+    <div class="info-box">
+        <strong>Última actualización:</strong> {{ last_updated }}
+    </div>
+    
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>Métrica</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Ingredientes totales</td>
+                <td><span class="badge badge-primary">{{ stats.total_ingredients }}</span></td>
+            </tr>
+            <tr>
+                <td>Productos totales</td>
+                <td><span class="badge badge-primary">{{ stats.total_products }}</span></td>
+            </tr>
+            <tr>
+                <td>Platos totales</td>
+                <td><span class="badge badge-primary">{{ stats.total_dishes }}</span></td>
+            </tr>
+            <tr>
+                <td>Embeddings generados</td>
+                <td><span class="badge badge-success">{{ stats.embeddings_count }}</span></td>
+            </tr>
+            <tr>
+                <td>Supermercados registrados</td>
+                <td><span class="badge badge-primary">{{ stats.supermarkets | length }}</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

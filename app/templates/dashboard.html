@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Admin Nutrición API{% endblock %}
+
+{% block additional_css %}
+<link rel="stylesheet" href="/templates/css/dashboard.css">
+{% endblock %}
+
+{% block header_actions %}
+<div class="user-info">
+    <span>👤 Sesión activa</span>
+    <a href="/panel/logout" class="btn btn-danger">Logout</a>
+</div>
+{% endblock %}
+
+{% block content %}
+{% include "includes/_stats_cards.html" %}
+
+{% include "includes/_ingredients_section.html" %}
+
+{% include "includes/_products_section.html" %}
+
+{% include "includes/_dishes_section.html" %}
+
+{% include "includes/_database_stats_section.html" %}
+
+{% include "includes/_actions_section.html" %}
+
+{% include "includes/_dish_modal.html" %}
+
+<script src="/templates/js/dashboard.js"></script>
+{% endblock %}

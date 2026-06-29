@@ -1,0 +1,39 @@
+ Image api_nutrition-postgres Building 
+ Image api_nutrition-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.11kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 872B done
+#2 DONE 0.0s
+
+#3 [postgres internal] load build definition from Dockerfile.postgres
+#3 transferring dockerfile: 631B done
+#3 DONE 0.0s
+
+#4 [postgres internal] load metadata for docker.io/library/postgres:15-bookworm
+#4 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/library/postgres/manifests/15-bookworm": dial tcp: lookup registry-1.docker.io on 127.0.0.53:53: read udp 127.0.0.1:36734->127.0.0.53:53: i/o timeout
+
+#5 [api internal] load metadata for docker.io/library/python:3.11-slim
+#5 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/library/python/manifests/3.11-slim": dial tcp: lookup registry-1.docker.io on 127.0.0.53:53: read udp 127.0.0.1:36734->127.0.0.53:53: i/o timeout
+------
+ > [api internal] load metadata for docker.io/library/python:3.11-slim:
+------
+------
+ > [postgres internal] load metadata for docker.io/library/postgres:15-bookworm:
+------
+Dockerfile.postgres:1
+
+--------------------
+
+   1 | >>> FROM postgres:15-bookworm
+
+   2 |     
+
+   3 |     # Install build dependencies for pgvector
+
+--------------------
+
+target postgres: failed to solve: postgres:15-bookworm: failed to resolve source metadata for docker.io/library/postgres:15-bookworm: failed to do request: Head "https://registry-1.docker.io/v2/library/postgres/manifests/15-bookworm": dial tcp: lookup registry-1.docker.io on 127.0.0.53:53: read udp 127.0.0.1:36734->127.0.0.53:53: i/o timeout
+
